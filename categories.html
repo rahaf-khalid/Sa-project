@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Library — Book Categories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F8F4E9;
+      --burgundy: #4A151B;
+      --dark-bar: #121212;
+      --gold: #B89336;
+      --card-bg: #F2ECE0;
+      --text-dark: #1E1A18;
+      --text-muted: #5C534A;
+      --border-gold: rgba(184, 147, 54, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cinzel', 'Cairo', Georgia, serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.65;
+    }
+
+    .navbar {
+      background-color: var(--dark-bar);
+      color: var(--bg-cream);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      border-bottom: 1px solid var(--border-gold);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      color: var(--bg-cream);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--bg-cream);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--gold);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .banner {
+      background-color: var(--burgundy);
+      color: var(--bg-cream);
+      padding: 46px 48px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .banner-sub {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .banner-title {
+      font-size: 2.1rem;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .banner-desc {
+      font-size: 0.78rem;
+      letter-spacing: 1.2px;
+      opacity: 0.9;
+    }
+
+    .banner-tag {
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      color: var(--burgundy);
+      letter-spacing: 1.5px;
+    }
+
+    .section-sub {
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: inherit;
+      padding: 12px 14px;
+      border: 1px solid var(--border-gold);
+      background: var(--card-bg);
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .cat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      padding: 24px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cat-card:hover,
+    .cat-card.active {
+      border-color: var(--burgundy);
+      transform: translateY(-2px);
+      outline: 2px solid var(--gold);
+    }
+
+    .cat-icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .cat-name { font-size: 0.9rem; font-weight: 700; letter-spacing: 1.5px; color: var(--text-dark); }
+    .cat-count { font-size: 0.72rem; letter-spacing: 1.5px; color: var(--text-muted); margin-top: 4px; }
+
+    .status-msg {
+      padding: 14px 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .hidden { display: none; }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .book-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .book-cat { font-size: 0.7rem; color: var(--gold); font-weight: 700; letter-spacing: 1.5px; }
+    .book-title { font-size: 1.05rem; color: var(--burgundy); }
+    .book-author { font-size: 0.8rem; color: var(--text-muted); }
+    .book-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-gold);
+      padding-top: 10px;
+      font-size: 0.76rem;
+    }
+
+    .badge-avail { color: #265c36; font-weight: 700; }
+    .badge-borrowed { color: #8b1e24; font-weight: 700; }
+    .borrow-link { color: var(--burgundy); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--gold); }
+
+    .footer {
+      background-color: var(--dark-bar);
+      color: var(--bg-cream);
+      padding: 48px 48px 20px;
+      margin-top: 64px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer h3 { font-size: 0.9rem; color: var(--gold); margin-bottom: 12px; letter-spacing: 1.5px; }
+    .footer p, .footer li, .footer a { font-size: 0.78rem; color: #CFC8BC; text-decoration: none; list-style: none; margin-bottom: 6px; }
+    .footer-bottom { text-align: center; font-size: 0.72rem; color: #9A9286; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">AURELIA LIBRARY</a>
+    <nav class="nav-links" id="mainNav">
+      <a href="index.html">HOME</a>
+      <a href="categories.html" class="active">CATEGORIES</a>
+      <a href="my-loans.html">MY LOANS</a>
+      <a href="returns.html">RETURNS</a>
+      <a href="profile.html">PROFILE</a>
+      <a href="login.html">LOGIN</a>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <div>
+      <p class="banner-sub">AURELIA LIBRARY</p>
+      <h1 class="banner-title">BOOK CATEGORIES</h1>
+      <p class="banner-desc">FIND YOUR FAVORITE GENRE AND DISCOVER YOUR NEXT BOOK</p>
+    </div>
+    <p class="banner-tag">READ · BORROW · RETURN</p>
+  </section>
+
+  <main class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">EXPLORE OUR COLLECTION</span>
+        <h2 class="section-title">EXPLORE CATEGORIES</h2>
+      </div>
+      <span class="section-sub">CHOOSE A CATEGORY TO EXPLORE ITS BOOKS</span>
+    </div>
+
+    <input type="text" id="catSearchInput" class="search-input" placeholder="SEARCH CATEGORIES OR BOOKS..." />
+
+    <section id="categoryCards" class="cat-grid"></section>
+
+    <div id="statusMessage" class="status-msg hidden"></div>
+    <section id="categoryBooks" class="books-grid"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>AURELIA LIBRARY</h3>
+        <p>YOUR GATEWAY TO KNOWLEDGE, TIMELESS LITERATURE, AND ACADEMIC EXCELLENCE. EXPLORE, BORROW, AND LEARN WITH EASE.</p>
+      </div>
+      <div>
+        <h3>QUICK LINKS</h3>
+        <ul id="footerQuickLinks">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="categories.html">CATEGORIES</a></li>
+          <li><a href="my-loans.html">MY LOANS</a></li>
+          <li><a href="returns.html">RETURNS</a></li>
+          <li><a href="profile.html">PROFILE</a></li>
+          <li><a href="login.html">LOGIN</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>SERVICES</h3>
+        <ul>
+          <li>BORROWING RULES</li>
+          <li>LATE RETURN FINES</li>
+          <li>DIGITAL ARCHIVE</li>
+          <li>ASK A LIBRARIAN</li>
+        </ul>
+      </div>
+      <div>
+        <h3>VISIT &amp; CONTACT</h3>
+        <p>SUN - THU: 9:00 AM - 8:00 PM</p>
+        <p>FRI - SAT: CLOSED</p>
+        <p>info@aurelialibrary.com</p>
+        <p>+20 100 234 5678</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 AURELIA LIBRARY. ALL RIGHTS RESERVED.</div>
+  </footer>
+
+  <script>
+    const BOOKS_KEY = "aurelia_books_v2";
+    const DEFAULT_BOOKS = [
+      { bookId: 101, title: "Harry Potter and the Deathly Hallows", author: "J. K. Rowling", category: "HARRY POTTER", status: "Available" },
+      { bookId: 102, title: "Harry Potter and the Chamber of Secrets", author: "J. K. Rowling", category: "HARRY POTTER", status: "Available" },
+      { bookId: 103, title: "Harry Potter and the Philosopher's Stone", author: "J. K. Rowling", category: "HARRY POTTER", status: "Available" },
+      { bookId: 104, title: "أماريتا", author: "عمرو عبد الحميد", category: "FANTASY", status: "Available" },
+      { bookId: 105, title: "قواعد جارتين", author: "عمرو عبد الحميد", category: "FANTASY", status: "Available" },
+      { bookId: 106, title: "أمواج أكما", author: "عمرو عبد الحميد", category: "FANTASY", status: "Available" },
+      { bookId: 107, title: "أرض زيكولا", author: "عمرو عبد الحميد", category: "FANTASY", status: "Borrowed" },
+      { bookId: 108, title: "دقات الشامو", author: "عمرو عبد الحميد", category: "FANTASY", status: "Available" },
+      { bookId: 109, title: "مالا نبوح به", author: "ساندرا سراج", category: "ROMANCE", status: "Available" },
+      { bookId: 110, title: "أنا في انتظارك", author: "لينا التابلسي", category: "ROMANCE", status: "Available" }
+    ];
+
+    if (!localStorage.getItem(BOOKS_KEY)) {
+      localStorage.setItem(BOOKS_KEY, JSON.stringify(DEFAULT_BOOKS));
+    }
+
+    const CATEGORIES_META = [
+      { name: "HARRY POTTER", icon: "⚡" },
+      { name: "FANTASY", icon: "📖" },
+      { name: "ROMANCE", icon: "❤️" }
+    ];
+
+    let selectedCategory = null;
+    const catSearchInput = document.getElementById("catSearchInput");
+    const categoryCardsEl = document.getElementById("categoryCards");
+    const categoryBooksEl = document.getElementById("categoryBooks");
+    const statusMessageEl = document.getElementById("statusMessage");
+
+    function getBooks() {
+      return JSON.parse(localStorage.getItem(BOOKS_KEY) || "[]");
+    }
+
+    function renderCategoryCards() {
+      const books = getBooks();
+      const query = catSearchInput.value.trim().toLowerCase();
+      categoryCardsEl.innerHTML = "";
+
+      const visibleCats = CATEGORIES_META.filter((c) => {
+        const hasBookMatch = books.some(
+          (b) => b.category.toUpperCase() === c.name && (b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query))
+        );
+        return !query || c.name.toLowerCase().includes(query) || hasBookMatch;
+      });
+
+      visibleCats.forEach((cat) => {
+        const count = books.filter((b) => b.category.toUpperCase() === cat.name).length;
+        const card = document.createElement("div");
+        card.className = `cat-card ${selectedCategory === cat.name ? "active" : ""}`;
+        card.innerHTML = `
+          <div class="cat-icon">${cat.icon}</div>
+          <div class="cat-name">${cat.name}</div>
+          <div class="cat-count">${count} ${count === 1 ? "BOOK" : "BOOKS"}</div>
+        `;
+        card.addEventListener("click", () => {
+          selectedCategory = selectedCategory === cat.name ? null : cat.name;
+          renderCategoryCards();
+          renderMatchingBooks();
+        });
+        categoryCardsEl.appendChild(card);
+      });
+    }
+
+    function renderMatchingBooks() {
+      const books = getBooks();
+      const query = catSearchInput.value.trim().toLowerCase();
+
+      if (!selectedCategory && !query) {
+        statusMessageEl.className = "status-msg hidden";
+        categoryBooksEl.innerHTML = "";
+        return;
+      }
+
+      const matching = books.filter((b) => {
+        const catOk = !selectedCategory || b.category.toUpperCase() === selectedCategory;
+        const textOk =
+          !query ||
+          b.title.toLowerCase().includes(query) ||
+          b.category.toLowerCase().includes(query) ||
+          b.author.toLowerCase().includes(query);
+        return catOk && textOk;
+      });
+
+      categoryBooksEl.innerHTML = "";
+      if (!matching.length) {
+        statusMessageEl.textContent = "No Book Found";
+        statusMessageEl.className = "status-msg";
+        return;
+      }
+
+      statusMessageEl.className = "status-msg hidden";
+      matching.forEach((book) => {
+        const avail = book.status === "Available";
+        const el = document.createElement("article");
+        el.className = "book-card";
+        el.innerHTML = `
+          <div>
+            <div class="book-cat">${book.category}</div>
+            <h3 class="book-title">${book.title}</h3>
+            <p class="book-author">By ${book.author}</p>
+          </div>
+          <div class="book-footer">
+            <span class="${avail ? "badge-avail" : "badge-borrowed"}">${book.status}</span>
+            <a class="borrow-link" href="my-loans.html?bookId=${book.bookId}">BORROW BOOK</a>
+          </div>
+        `;
+        categoryBooksEl.appendChild(el);
+      });
+    }
+
+    catSearchInput.addEventListener("input", () => {
+      renderCategoryCards();
+      renderMatchingBooks();
+    });
+
+    renderCategoryCards();
+
+    (function syncRoleAccess() {
+      const session = JSON.parse(localStorage.getItem("aurelia_current_user") || "null");
+      const isLibrarian = session && session.role === "LIBRARIAN";
+      const nav = document.getElementById("mainNav");
+      const footerLinks = document.getElementById("footerQuickLinks");
+      if (nav && isLibrarian && !document.getElementById("navAdminLink")) {
+        const a = document.createElement("a");
+        a.id = "navAdminLink";
+        a.href = "admin.html";
+        a.textContent = "ADMIN";
+        nav.appendChild(a);
+      }
+      if (footerLinks && isLibrarian && !document.getElementById("footerAdminLink")) {
+        const li = document.createElement("li");
+        li.id = "footerAdminLink";
+        li.innerHTML = `<a href="admin.html">ADMIN</a>`;
+        footerLinks.appendChild(li);
+      }
+    })();
+  </script>
+</body>
+</html>

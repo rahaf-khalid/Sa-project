@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Library — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F3EFE4;
+      --burgundy-card: #3A0A0A;
+      --dark-bar: #121212;
+      --gold: #C6A15B;
+      --input-cream: #F5F1E6;
+      --text-dark: #1E1A18;
+      --border-gold: rgba(198, 161, 91, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cinzel', 'Cairo', Georgia, serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 16px;
+    }
+
+    .alert {
+      width: 100%;
+      max-width: 440px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--gold);
+      background: #F8F4E9;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .alert.error { border-color: #8b1e24; color: #8b1e24; }
+    .alert.success { border-color: #265c36; color: #265c36; }
+    .hidden { display: none !important; }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--burgundy-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 36px 32px 30px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.16);
+      color: var(--gold);
+    }
+
+    .auth-title {
+      text-align: center;
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      color: #D2B272;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .auth-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid rgba(198, 161, 91, 0.45);
+      background-color: var(--input-cream);
+      color: #2A221E;
+      font-family: 'Cinzel', 'Cairo', serif;
+      font-size: 0.82rem;
+      letter-spacing: 1.2px;
+      padding: 0 14px;
+      outline: none;
+    }
+
+    .auth-input::placeholder {
+      color: #8D8377;
+      letter-spacing: 1.5px;
+      font-size: 0.75rem;
+    }
+
+    .auth-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(198, 161, 91, 0.25);
+    }
+
+    .role-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .role-btn {
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid rgba(198, 161, 91, 0.5);
+      font-family: 'Cinzel', 'Cairo', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .role-btn.active {
+      background-color: var(--input-cream);
+      color: #2B0808;
+    }
+
+    .role-btn:not(.active) {
+      background-color: #160A0A;
+      color: #D4B578;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 8px;
+      border: 1px solid rgba(198, 161, 91, 0.6);
+      background-color: var(--input-cream);
+      color: #2B0808;
+      font-family: 'Cinzel', 'Cairo', serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .submit-btn:hover {
+      background-color: #E7DEC7;
+    }
+
+    .switch-text {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 1.3px;
+      color: #C5A25E;
+    }
+
+    .switch-link {
+      color: #E3C484;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: inherit;
+    }
+
+    .footer {
+      background-color: var(--dark-bar);
+      color: #F8F4E9;
+      padding: 44px 48px 18px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+
+    .footer h3 {
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      letter-spacing: 1.5px;
+    }
+
+    .footer p, .footer li, .footer a {
+      font-size: 0.78rem;
+      color: #CFC8BC;
+      text-decoration: none;
+      list-style: none;
+      margin-bottom: 6px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #9A9286;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-wrapper">
+    <div id="alertBox" class="alert hidden"></div>
+
+    <form id="loginForm" class="auth-card" novalidate>
+      <h1 class="auth-title">Sign In</h1>
+
+      <div class="field-group">
+        <input type="email" id="loginEmail" class="auth-input" placeholder="EMAIL" required />
+      </div>
+
+      <div class="field-group">
+        <input type="password" id="loginPassword" class="auth-input" placeholder="PASSWORD" required />
+      </div>
+
+      <div class="role-toggle">
+        <button type="button" class="role-btn active" data-role="MEMBER">MEMBER</button>
+        <button type="button" class="role-btn" data-role="LIBRARIAN">LIBRARIAN</button>
+      </div>
+
+      <button type="submit" class="submit-btn">SIGN IN</button>
+
+      <p class="switch-text">
+        DON'T HAVE AN ACCOUNT?
+        <button type="button" id="toSignupBtn" class="switch-link">SIGN UP</button>
+      </p>
+    </form>
+
+    <form id="signupForm" class="auth-card hidden" novalidate>
+      <h1 class="auth-title">Sign Up</h1>
+
+      <div class="field-group">
+        <input type="text" id="regName" class="auth-input" placeholder="FULL NAME" required />
+      </div>
+
+      <div class="field-group">
+        <input type="email" id="regEmail" class="auth-input" placeholder="EMAIL" required />
+      </div>
+
+      <div class="field-group">
+        <input type="tel" id="regPhone" class="auth-input" placeholder="PHONE" />
+      </div>
+
+      <div class="field-group">
+        <input type="password" id="regPassword" class="auth-input" placeholder="PASSWORD (MIN 6 CHARS)" minlength="6" required />
+      </div>
+
+      <div class="role-toggle">
+        <button type="button" class="role-btn active" data-role="MEMBER">MEMBER</button>
+        <button type="button" class="role-btn" data-role="LIBRARIAN">LIBRARIAN</button>
+      </div>
+
+      <button type="submit" class="submit-btn">CREATE ACCOUNT</button>
+
+      <p class="switch-text">
+        ALREADY HAVE AN ACCOUNT?
+        <button type="button" id="toLoginBtn" class="switch-link">SIGN IN</button>
+      </p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>AURELIA LIBRARY</h3>
+        <p>YOUR GATEWAY TO KNOWLEDGE, TIMELESS LITERATURE, AND ACADEMIC EXCELLENCE. EXPLORE, BORROW, AND LEARN WITH EASE.</p>
+      </div>
+      <div>
+        <h3>QUICK LINKS</h3>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="categories.html">CATEGORIES</a></li>
+          <li><a href="my-loans.html">MY LOANS</a></li>
+          <li><a href="returns.html">RETURNS</a></li>
+          <li><a href="profile.html">PROFILE</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>SERVICES</h3>
+        <ul>
+          <li>BORROWING RULES</li>
+          <li>LATE RETURN FINES</li>
+          <li>DIGITAL ARCHIVE</li>
+          <li>ASK A LIBRARIAN</li>
+        </ul>
+      </div>
+      <div>
+        <h3>VISIT &amp; CONTACT</h3>
+        <p>SUN - THU: 9:00 AM - 8:00 PM</p>
+        <p>FRI - SAT: CLOSED</p>
+        <p>info@aurelialibrary.com</p>
+        <p>+20 100 234 5678</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 AURELIA LIBRARY. ALL RIGHTS RESERVED.</div>
+  </footer>
+
+  <script>
+    const USERS_KEY = "aurelia_users";
+    const SESSION_KEY = "aurelia_current_user";
+
+    let selectedRole = "MEMBER";
+
+    const alertBox = document.getElementById("alertBox");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function showAlert(msg, type = "success") {
+      alertBox.textContent = msg;
+      alertBox.className = `alert ${type}`;
+    }
+
+    document.querySelectorAll(".role-toggle").forEach((group) => {
+      group.querySelectorAll(".role-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedRole = btn.dataset.role;
+          document.querySelectorAll(".role-btn").forEach((b) => {
+            b.classList.toggle("active", b.dataset.role === selectedRole);
+          });
+        });
+      });
+    });
+
+    document.getElementById("toSignupBtn").addEventListener("click", () => {
+      loginForm.classList.add("hidden");
+      signupForm.classList.remove("hidden");
+      alertBox.className = "alert hidden";
+    });
+
+    document.getElementById("toLoginBtn").addEventListener("click", () => {
+      signupForm.classList.add("hidden");
+      loginForm.classList.remove("hidden");
+      alertBox.className = "alert hidden";
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      if (!email || !password) {
+        showAlert("Please enter email and password.", "error");
+        return;
+      }
+
+      const users = getUsers();
+      let user = users.find((u) => u.email === email);
+
+      if (user) {
+        if (user.password !== password) {
+          showAlert("Invalid email or password.", "error");
+          return;
+        }
+        user.role = selectedRole;
+        saveUsers(users);
+      } else {
+        user = {
+          userId: Date.now(),
+          name: email.split("@")[0],
+          email,
+          phone: "",
+          password,
+          role: selectedRole
+        };
+        users.push(user);
+        saveUsers(users);
+      }
+
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ email: user.email, role: selectedRole }));
+      showAlert(`Signed in as ${selectedRole}. Redirecting...`, "success");
+      setTimeout(() => {
+        window.location.href = selectedRole === "LIBRARIAN" ? "admin.html" : "index.html";
+      }, 500);
+    });
+
+    signupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("regPhone").value.trim();
+      const password = document.getElementById("regPassword").value;
+
+      if (!name || !email || password.length < 6) {
+        showAlert("Enter valid name, email, and password (min 6 chars).", "error");
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some((u) => u.email === email)) {
+        showAlert("An account with this email already exists.", "error");
+        return;
+      }
+
+      users.push({ userId: Date.now(), name, email, phone, password, role: selectedRole });
+      saveUsers(users);
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ email, role: selectedRole }));
+      signupForm.reset();
+      showAlert(`Account created as ${selectedRole}. Redirecting...`, "success");
+      setTimeout(() => {
+        window.location.href = selectedRole === "LIBRARIAN" ? "admin.html" : "index.html";
+      }, 500);
+    });
+
+    const currentSession = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    if (currentSession && currentSession.role) {
+      selectedRole = currentSession.role;
+      document.querySelectorAll(".role-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.role === selectedRole);
+      });
+    }
+  </script>
+</body>
+</html>

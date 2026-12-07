@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Library — Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F8F4E9;
+      --burgundy: #4A151B;
+      --dark-bar: #121212;
+      --gold: #B89336;
+      --card-bg: #F2ECE0;
+      --text-dark: #1E1A18;
+      --text-muted: #5C534A;
+      --border-gold: rgba(184, 147, 54, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cinzel', 'Cairo', Georgia, serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.65;
+    }
+
+    .navbar {
+      background-color: var(--dark-bar);
+      color: var(--bg-cream);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      border-bottom: 1px solid var(--border-gold);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      color: var(--bg-cream);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--bg-cream);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--gold);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .banner {
+      background-color: var(--burgundy);
+      color: var(--bg-cream);
+      text-align: center;
+      padding: 46px 20px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .banner-sub {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .banner-title {
+      font-size: 2.1rem;
+      letter-spacing: 3px;
+      margin: 8px 0;
+    }
+
+    .banner-desc {
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      padding: 28px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: var(--burgundy);
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    input {
+      font-family: inherit;
+      padding: 10px 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-cream);
+      color: var(--text-dark);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-gold {
+      font-family: 'Cinzel', 'Cairo', serif;
+      background: var(--gold);
+      color: var(--dark-bar);
+      border: none;
+      padding: 11px 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .btn-dark {
+      font-family: 'Cinzel', 'Cairo', serif;
+      background: var(--dark-bar);
+      color: var(--bg-cream);
+      border: 1px solid var(--gold);
+      padding: 11px 20px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .alert {
+      padding: 13px 16px;
+      margin-bottom: 20px;
+      border: 1px solid var(--gold);
+      background: var(--card-bg);
+      font-size: 0.86rem;
+    }
+
+    .alert.error { border-color: #8b1e24; color: #8b1e24; }
+    .alert.success { border-color: #265c36; color: #265c36; }
+    .hidden { display: none; }
+
+    .footer {
+      background-color: var(--dark-bar);
+      color: var(--bg-cream);
+      padding: 48px 48px 20px;
+      margin-top: 64px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer h3 { font-size: 0.9rem; color: var(--gold); margin-bottom: 12px; letter-spacing: 1.5px; }
+    .footer p, .footer li, .footer a { font-size: 0.78rem; color: #CFC8BC; text-decoration: none; list-style: none; margin-bottom: 6px; }
+    .footer-bottom { text-align: center; font-size: 0.72rem; color: #9A9286; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">AURELIA LIBRARY</a>
+    <nav class="nav-links" id="mainNav">
+      <a href="index.html">HOME</a>
+      <a href="categories.html">CATEGORIES</a>
+      <a href="my-loans.html">MY LOANS</a>
+      <a href="returns.html">RETURNS</a>
+      <a href="profile.html" class="active">PROFILE</a>
+      <a href="login.html">LOGIN</a>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <p class="banner-sub">AURELIA LIBRARY</p>
+    <h1 class="banner-title">MEMBER PROFILE</h1>
+    <p class="banner-desc">EDIT PROFILE INFORMATION &amp; CHANGE PASSWORD</p>
+  </section>
+
+  <main class="container">
+    <div id="alertBox" class="alert hidden"></div>
+
+    <div id="notLoggedInBox" class="card hidden">
+      <h2>SIGN IN REQUIRED</h2>
+      <p style="margin-bottom:16px; font-size:0.88rem;">You are not signed in yet. Please sign in or create an account to edit your profile.</p>
+      <a href="login.html" class="btn-gold" style="text-decoration:none; display:inline-block;">GO TO LOGIN</a>
+    </div>
+
+    <form id="profileForm" class="card hidden" novalidate>
+      <h2>EDIT PROFILE &amp; PASSWORD</h2>
+      <div class="grid-2">
+        <label>Full Name
+          <input type="text" id="profName" required />
+        </label>
+        <label>Email
+          <input type="email" id="profEmail" required />
+        </label>
+        <label>Phone
+          <input type="tel" id="profPhone" />
+        </label>
+        <label>Current Password (required if changing password)
+          <input type="password" id="currentPass" />
+        </label>
+        <label>New Password (optional, min 6 chars)
+          <input type="password" id="newPass" />
+        </label>
+        <label>Confirm New Password
+          <input type="password" id="confirmPass" />
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn-gold">SAVE CHANGES</button>
+        <button type="button" id="logoutBtn" class="btn-dark">SIGN OUT</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>AURELIA LIBRARY</h3>
+        <p>YOUR GATEWAY TO KNOWLEDGE, TIMELESS LITERATURE, AND ACADEMIC EXCELLENCE. EXPLORE, BORROW, AND LEARN WITH EASE.</p>
+      </div>
+      <div>
+        <h3>QUICK LINKS</h3>
+        <ul id="footerQuickLinks">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="categories.html">CATEGORIES</a></li>
+          <li><a href="my-loans.html">MY LOANS</a></li>
+          <li><a href="returns.html">RETURNS</a></li>
+          <li><a href="profile.html">PROFILE</a></li>
+          <li><a href="login.html">LOGIN</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>SERVICES</h3>
+        <ul>
+          <li>BORROWING RULES</li>
+          <li>LATE RETURN FINES</li>
+          <li>DIGITAL ARCHIVE</li>
+          <li>ASK A LIBRARIAN</li>
+        </ul>
+      </div>
+      <div>
+        <h3>VISIT &amp; CONTACT</h3>
+        <p>SUN - THU: 9:00 AM - 8:00 PM</p>
+        <p>FRI - SAT: CLOSED</p>
+        <p>info@aurelialibrary.com</p>
+        <p>+20 100 234 5678</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 AURELIA LIBRARY. ALL RIGHTS RESERVED.</div>
+  </footer>
+
+  <script>
+    const USERS_KEY = "aurelia_users";
+    const SESSION_KEY = "aurelia_current_user";
+
+    const alertBox = document.getElementById("alertBox");
+    const notLoggedInBox = document.getElementById("notLoggedInBox");
+    const profileForm = document.getElementById("profileForm");
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function getCurrentUser() {
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      if (!session) return null;
+      return getUsers().find((u) => u.email === session.email) || null;
+    }
+
+    function showAlert(msg, type = "success") {
+      alertBox.textContent = msg;
+      alertBox.className = `alert ${type}`;
+    }
+
+    function initPage() {
+      const user = getCurrentUser();
+      if (!user) {
+        notLoggedInBox.classList.remove("hidden");
+        profileForm.classList.add("hidden");
+        return;
+      }
+
+      notLoggedInBox.classList.add("hidden");
+      profileForm.classList.remove("hidden");
+      document.getElementById("profName").value = user.name || "";
+      document.getElementById("profEmail").value = user.email || "";
+      document.getElementById("profPhone").value = user.phone || "";
+      document.getElementById("currentPass").value = "";
+      document.getElementById("newPass").value = "";
+      document.getElementById("confirmPass").value = "";
+    }
+
+    profileForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const name = document.getElementById("profName").value.trim();
+      const email = document.getElementById("profEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("profPhone").value.trim();
+      const currentPass = document.getElementById("currentPass").value;
+      const newPass = document.getElementById("newPass").value;
+      const confirmPass = document.getElementById("confirmPass").value;
+
+      if (!name || !email) {
+        showAlert("Name and email cannot be empty.", "error");
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some((u) => u.email === email && u.email !== user.email)) {
+        showAlert("This email is already in use.", "error");
+        return;
+      }
+
+      let updatedPass = user.password;
+      if (currentPass || newPass || confirmPass) {
+        if (currentPass !== user.password) {
+          showAlert("Current password is incorrect.", "error");
+          return;
+        }
+        if (newPass.length < 6) {
+          showAlert("New password must be at least 6 characters.", "error");
+          return;
+        }
+        if (newPass !== confirmPass) {
+          showAlert("New password and confirmation do not match.", "error");
+          return;
+        }
+        updatedPass = newPass;
+      }
+
+      const updatedUsers = users.map((u) =>
+        u.email === user.email ? { ...u, name, email, phone, password: updatedPass } : u
+      );
+      saveUsers(updatedUsers);
+      const prevSession = JSON.parse(localStorage.getItem(SESSION_KEY) || "{}");
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ ...prevSession, email }));
+      initPage();
+      showAlert("Profile updated successfully.", "success");
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(SESSION_KEY);
+      window.location.href = "login.html";
+    });
+
+    initPage();
+
+    (function syncRoleAccess() {
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      const isLibrarian = session && session.role === "LIBRARIAN";
+      const nav = document.getElementById("mainNav");
+      const footerLinks = document.getElementById("footerQuickLinks");
+      if (nav && isLibrarian && !document.getElementById("navAdminLink")) {
+        const a = document.createElement("a");
+        a.id = "navAdminLink";
+        a.href = "admin.html";
+        a.textContent = "ADMIN";
+        nav.appendChild(a);
+      }
+      if (footerLinks && isLibrarian && !document.getElementById("footerAdminLink")) {
+        const li = document.createElement("li");
+        li.id = "footerAdminLink";
+        li.innerHTML = `<a href="admin.html">ADMIN</a>`;
+        footerLinks.appendChild(li);
+      }
+    })();
+  </script>
+</body>
+</html>

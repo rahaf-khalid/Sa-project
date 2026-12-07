@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Library — Librarian Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F8F4E9;
+      --burgundy: #4A151B;
+      --dark-bar: #121212;
+      --gold: #B89336;
+      --card-bg: #F2ECE0;
+      --text-dark: #1E1A18;
+      --text-muted: #5C534A;
+      --border-gold: rgba(184, 147, 54, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cinzel', 'Cairo', Georgia, serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.65;
+    }
+
+    .navbar {
+      background-color: var(--dark-bar);
+      color: var(--bg-cream);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      border-bottom: 1px solid var(--border-gold);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      color: var(--bg-cream);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--bg-cream);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--gold);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .banner {
+      background-color: var(--burgundy);
+      color: var(--bg-cream);
+      text-align: center;
+      padding: 46px 20px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .banner-sub {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .banner-title {
+      font-size: 2.1rem;
+      letter-spacing: 3px;
+      margin: 8px 0;
+    }
+
+    .banner-desc {
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-top: 6px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      padding: 26px;
+      margin-bottom: 28px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: var(--burgundy);
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    input, select {
+      font-family: inherit;
+      padding: 10px 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-cream);
+      color: var(--text-dark);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      font-family: 'Cinzel', 'Cairo', serif;
+      background: var(--gold);
+      color: var(--dark-bar);
+      border: none;
+      padding: 10px 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .btn-dark {
+      font-family: 'Cinzel', 'Cairo', serif;
+      background: var(--dark-bar);
+      color: var(--bg-cream);
+      border: 1px solid var(--gold);
+      padding: 8px 14px;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      font-family: 'Cinzel', 'Cairo', serif;
+      background: #8b1e24;
+      color: var(--bg-cream);
+      border: none;
+      padding: 8px 14px;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .alert {
+      padding: 13px 16px;
+      margin-bottom: 20px;
+      border: 1px solid var(--gold);
+      background: var(--card-bg);
+      font-size: 0.86rem;
+    }
+
+    .alert.error { border-color: #8b1e24; color: #8b1e24; }
+    .alert.success { border-color: #265c36; color: #265c36; }
+    .hidden { display: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    th {
+      color: var(--burgundy);
+      font-size: 0.76rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .row-actions { display: flex; gap: 8px; }
+
+    .footer {
+      background-color: var(--dark-bar);
+      color: var(--bg-cream);
+      padding: 48px 48px 20px;
+      margin-top: 64px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer h3 { font-size: 0.9rem; color: var(--gold); margin-bottom: 12px; letter-spacing: 1.5px; }
+    .footer p, .footer li, .footer a { font-size: 0.78rem; color: #CFC8BC; text-decoration: none; list-style: none; margin-bottom: 6px; }
+    .footer-bottom { text-align: center; font-size: 0.72rem; color: #9A9286; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">AURELIA LIBRARY</a>
+    <nav class="nav-links" id="mainNav">
+      <a href="index.html">HOME</a>
+      <a href="categories.html">CATEGORIES</a>
+      <a href="my-loans.html">MY LOANS</a>
+      <a href="returns.html">RETURNS</a>
+      <a href="profile.html">PROFILE</a>
+      <a href="login.html">LOGIN</a>
+      <a href="admin.html" class="active">ADMIN</a>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <p class="banner-sub">AURELIA LIBRARY</p>
+    <h1 class="banner-title">LIBRARIAN DASHBOARD</h1>
+    <p class="banner-desc">ADD, UPDATE &amp; REMOVE BOOKS AND VIEW LIBRARY REPORTS</p>
+  </section>
+
+  <main class="container">
+    <div id="alertBox" class="alert hidden"></div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">TOTAL BOOKS</div>
+        <div id="statTotalBooks" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">AVAILABLE</div>
+        <div id="statAvailable" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">BORROWED</div>
+        <div id="statBorrowed" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">TOTAL FINES (EGP)</div>
+        <div id="statFines" class="stat-value">0</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="formHeading">ADD NEW BOOK</h2>
+      <form id="bookForm" novalidate>
+        <input type="hidden" id="editBookId" />
+        <div class="form-grid">
+          <label>Book Title
+            <input type="text" id="bookTitle" required />
+          </label>
+          <label>Author
+            <input type="text" id="bookAuthor" required />
+          </label>
+          <label>Category
+            <select id="bookCategory">
+              <option value="HARRY POTTER">HARRY POTTER</option>
+              <option value="FANTASY">FANTASY</option>
+              <option value="ROMANCE">ROMANCE</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="bookStatus">
+              <option value="Available">Available</option>
+              <option value="Borrowed">Borrowed</option>
+            </select>
+          </label>
+        </div>
+        <label style="margin-top:14px;">Description
+          <input type="text" id="bookDescription" />
+        </label>
+        <div class="actions">
+          <button type="submit" id="saveBookBtn" class="btn-gold">ADD BOOK</button>
+          <button type="button" id="cancelEditBtn" class="btn-dark hidden">CANCEL EDIT</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>BOOK CATALOG &amp; REPORTS</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>TITLE</th>
+              <th>AUTHOR</th>
+              <th>CATEGORY</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="adminBooksBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>AURELIA LIBRARY</h3>
+        <p>YOUR GATEWAY TO KNOWLEDGE, TIMELESS LITERATURE, AND ACADEMIC EXCELLENCE. EXPLORE, BORROW, AND LEARN WITH EASE.</p>
+      </div>
+      <div>
+        <h3>QUICK LINKS</h3>
+        <ul id="footerQuickLinks">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="categories.html">CATEGORIES</a></li>
+          <li><a href="my-loans.html">MY LOANS</a></li>
+          <li><a href="returns.html">RETURNS</a></li>
+          <li><a href="profile.html">PROFILE</a></li>
+          <li><a href="login.html">LOGIN</a></li>
+          <li><a href="admin.html">ADMIN</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>SERVICES</h3>
+        <ul>
+          <li>BORROWING RULES</li>
+          <li>LATE RETURN FINES</li>
+          <li>DIGITAL ARCHIVE</li>
+          <li>ASK A LIBRARIAN</li>
+        </ul>
+      </div>
+      <div>
+        <h3>VISIT &amp; CONTACT</h3>
+        <p>SUN - THU: 9:00 AM - 8:00 PM</p>
+        <p>FRI - SAT: CLOSED</p>
+        <p>info@aurelialibrary.com</p>
+        <p>+20 100 234 5678</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 AURELIA LIBRARY. ALL RIGHTS RESERVED.</div>
+  </footer>
+
+  <script>
+    (function guardAdmin() {
+      const session = JSON.parse(localStorage.getItem("aurelia_current_user") || "null");
+      if (!session || session.role !== "LIBRARIAN") {
+        window.location.replace("index.html");
+      }
+    })();
+
+    const BOOKS_KEY = "aurelia_books_v2";
+    const LOANS_KEY = "aurelia_loans_v2";
+
+    const alertBox = document.getElementById("alertBox");
+    const bookForm = document.getElementById("bookForm");
+    const formHeading = document.getElementById("formHeading");
+    const editBookIdInput = document.getElementById("editBookId");
+    const saveBookBtn = document.getElementById("saveBookBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const adminBooksBody = document.getElementById("adminBooksBody");
+
+    function showAlert(msg, type = "success") {
+      alertBox.textContent = msg;
+      alertBox.className = `alert ${type}`;
+    }
+
+    function getBooks() {
+      return JSON.parse(localStorage.getItem(BOOKS_KEY) || "[]");
+    }
+
+    function saveBooks(books) {
+      localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
+    }
+
+    function getLoans() {
+      return JSON.parse(localStorage.getItem(LOANS_KEY) || "[]");
+    }
+
+    function updateStats() {
+      const books = getBooks();
+      const loans = getLoans();
+      const totalFines = loans.reduce((sum, l) => sum + Number(l.fine || 0), 0);
+
+      document.getElementById("statTotalBooks").textContent = books.length;
+      document.getElementById("statAvailable").textContent = books.filter((b) => b.status === "Available").length;
+      document.getElementById("statBorrowed").textContent = books.filter((b) => b.status === "Borrowed").length;
+      document.getElementById("statFines").textContent = totalFines.toFixed(2);
+    }
+
+    function resetForm() {
+      editBookIdInput.value = "";
+      bookForm.reset();
+      formHeading.textContent = "ADD NEW BOOK";
+      saveBookBtn.textContent = "ADD BOOK";
+      cancelEditBtn.classList.add("hidden");
+    }
+
+    function startEdit(bookId) {
+      const book = getBooks().find((b) => b.bookId === bookId);
+      if (!book) return;
+      editBookIdInput.value = book.bookId;
+      document.getElementById("bookTitle").value = book.title;
+      document.getElementById("bookAuthor").value = book.author;
+      document.getElementById("bookCategory").value = book.category;
+      document.getElementById("bookStatus").value = book.status;
+      document.getElementById("bookDescription").value = book.description || "";
+      formHeading.textContent = `UPDATE BOOK #${book.bookId}`;
+      saveBookBtn.textContent = "SAVE CHANGES";
+      cancelEditBtn.classList.remove("hidden");
+    }
+
+    function removeBook(bookId) {
+      const books = getBooks().filter((b) => b.bookId !== bookId);
+      saveBooks(books);
+      renderBooksTable();
+      updateStats();
+      showAlert("Book removed and catalog updated.", "success");
+    }
+
+    function renderBooksTable() {
+      const books = getBooks();
+      adminBooksBody.innerHTML = "";
+      books.forEach((b) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>#${b.bookId}</td>
+          <td>${b.title}</td>
+          <td>${b.author}</td>
+          <td>${b.category}</td>
+          <td>${b.status}</td>
+          <td>
+            <div class="row-actions">
+              <button type="button" class="btn-dark" onclick="startEdit(${b.bookId})">EDIT</button>
+              <button type="button" class="btn-danger" onclick="removeBook(${b.bookId})">REMOVE</button>
+            </div>
+          </td>
+        `;
+        adminBooksBody.appendChild(tr);
+      });
+    }
+
+    bookForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("bookTitle").value.trim();
+      const author = document.getElementById("bookAuthor").value.trim();
+      const category = document.getElementById("bookCategory").value;
+      const status = document.getElementById("bookStatus").value;
+      const description = document.getElementById("bookDescription").value.trim() || "Library catalog edition.";
+
+      if (!title || !author) {
+        showAlert("Please enter book title and author.", "error");
+        return;
+      }
+
+      const books = getBooks();
+      const editId = Number(editBookIdInput.value);
+
+      if (editId) {
+        const idx = books.findIndex((b) => b.bookId === editId);
+        if (idx !== -1) {
+          books[idx] = { ...books[idx], title, author, category, status, description };
+          saveBooks(books);
+          showAlert("Book details modified successfully.", "success");
+        }
+      } else {
+        const nextId = books.length ? Math.max(...books.map((b) => b.bookId)) + 1 : 101;
+        books.push({ bookId: nextId, title, author, category, status, description });
+        saveBooks(books);
+        showAlert("New book added to catalog.", "success");
+      }
+
+      resetForm();
+      renderBooksTable();
+      updateStats();
+    });
+
+    cancelEditBtn.addEventListener("click", resetForm);
+
+    renderBooksTable();
+    updateStats();
+  </script>
+</body>
+</html>
